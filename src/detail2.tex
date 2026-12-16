@@ -1,0 +1,41 @@
+\detail{2}{四、设计题详解}
+\topic{15．三组偏置下的工作区与漏源电流}
+\stephead{确定符号和分区}
+NMOS 取 $u=V_{\rm GS}-V_{\rm TN}$、$v=V_{\rm DS}$。PMOS 取 $u=V_{\rm SG}-|V_{\rm TP}|$、$v=V_{\rm SD}$。以下规定流入漏极为正，PMOS 的负号由题给 $k_p<0$ 计入一次。两管 $W/L=1$，$u,v$ 用 V，电流用 $\mu\mathrm A$。
+\[
+ I_{D0}=
+ \begin{cases}
+  0,&u\le0,\\
+  k(uv-v^2/2),&0\le v<u,\\
+  ku^2/2,&v\ge u>0 .
+ \end{cases}
+\]
+\stephead{（1）两管均饱和}
+NMOS 有 $u=2.5-0.43=2.07<2.5$，PMOS 有 $u=0.5-0.4=0.10<1.25$。
+\[
+ I_{n0}=\tfrac{115}{2}(2.07)^2=246.382\umA,\qquad
+ I_{p0}=-\tfrac{30}{2}(0.10)^2=-0.150\umA .
+\]
+题给 $\lambda$，若按饱和区沟道长度调制模型，$I_D=I_{D0}(1+\lambda V_{\rm DS})$。此处使用带符号的 $V_{\rm DS}$ 和 $\lambda$，得到
+\[
+ I_n=246.38175(1+0.06\times2.5)=283.339\umA,\quad
+ I_p=-0.15[1+(-0.1)(-1.25)]=-0.16875\umA .
+\]
+\stephead{（2）两管均在线性区}
+$u_n=3.3-0.43=2.87>2.2$，$u_p=2.5-0.4=2.1>1.8$。按仅在饱和区计入沟道长度调制的模型，
+\[
+ I_n=115(2.87\times2.2-2.2^2/2)=447.81\umA,\quad
+ I_p=-30(2.1\times1.8-1.8^2/2)=-64.80\umA .
+\]
+\stephead{（3）两管均在线性区}
+$u_n=0.6-0.43=0.17>0.1$，$u_p=2.5-0.4=2.1>0.7$。代入线性区公式，
+\[
+ I_n=115(0.17\times0.1-0.1^2/2)=1.38\umA,\quad
+ I_p=-30(2.1\times0.7-0.7^2/2)=-36.75\umA .
+\]
+\topic{16．互补 CMOS 复合门}
+\begin{minipage}[c]{.63\linewidth}
+令 $P=(AB+D)(E+F)$，输出 $Y=\overline P$。下拉将 $AB$ 串联支路与 $D$ 并联，再串联 $E\parallel F$。上拉交换串、并联并改用 PMOS。\par\vspace{2mm}
+本题参考尺寸为 2 和 4，故 $r_n=2/w$、$r_p=4/w$。令 $E,F$ 各占一半下拉电阻，取 $w_E=w_F=4$。另一半由 $D$ 单独承担或由 $A,B$ 平分，故 $w_D=4$，$w_A=w_B=8$。\par\vspace{2mm}
+上拉每条路径均为两管串联，全部取 8。检验得 $2/8+2/8+2/4=1$，$4/8+4/8=1$。
+\end{minipage}\hfill\begin{minipage}[c]{.35\linewidth}\centering\resizebox{!}{54mm}{\input{fig/a2.tex}}\end{minipage}

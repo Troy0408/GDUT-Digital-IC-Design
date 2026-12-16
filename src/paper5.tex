@@ -1,0 +1,34 @@
+\paper{5}{五}{2024—2025 学年第一学期}{A 卷}{考试试卷}{数字集成电路设计\hfill 闭卷}
+\fills
+\fillq{1}{低电平噪声容限 $NM_L$ 定义为\gap[7]（用 $V_{\rm IH}$、$V_{\rm IL}$、$V_{\rm OH}$、$V_{\rm OL}$ 表示）。}
+\fillq{2}{静态互补 CMOS 反相器的尺寸为最小尺寸的 $S$ 倍时，其本征延时\gap。}
+\fillq{3}{集成电路的可变成本包括\gap、\gap 和\gap。}
+\fillq{4}{数字集成电路的三类主要功耗为\gap、\gap[7]和\gap[8]。}
+\fillq{5}{数字集成电路的半定制实现方法包括\gap 和\gap 两种。}
+\terms
+\term{1}{电压传输特性}
+\term{2}{全比例缩小}
+\term{3}{逻辑努力}
+\term{4}{有比逻辑}
+\term{5}{导线趋肤效应}
+\qs
+\shortq{1}{简述 NMOS 晶体管三个工作区的定义及\volt 的大小关系。}
+\shortq{2}{请列举两项体现静态互补 CMOS 反相器稳定可靠的特点，并简单说明。}
+\shortq{3}{简述动态逻辑电路为何不能直接级联，并给出级联的解决方案。}
+\shortq{4}{寄存器和锁存器有什么区别？为什么常见数字电路均采用寄存器实现？}
+\shortq{5}{导线间电容对电路信号传递有什么影响？有哪些方案能够降低该影响？}
+\design
+\question{1}{要求下图从输入 In 到输出 Out 1、Out 2 的两条路径延时均最小。}
+{\centering\begin{minipage}{.64\linewidth}\pic{91mm}{tree}\end{minipage}\hspace{4mm}
+\begin{minipage}{.26\linewidth}\centering
+\begin{tikzpicture}[line width=.65pt]
+\nandgate{0}{0}\draw (-.75,0)--(0,0) (-.35,.18)--(0,.18) (-.35,-.18)--(0,-.18) (1,0)--(1.7,0);
+\end{tikzpicture}\par\zihao{5}第（2）问替换门
+\end{minipage}\par}\vspace{2mm}
+\subq{1}{已知 $C_{L1}=16C_{g1}$、$C_{L2}=32C_{g1}$，设计图中反相器的尺寸。给出 $C_{g2}$、$C_{g3}$、$C_{g4}$、$C_{g5}$ 与 $C_{g1}$ 的关系式即可。}
+\subq{2}{将图中标号为 2 的反相器替换为三输入与非门，$C_{L1}$ 和 $C_{L2}$ 不变，确定各级尺寸。}
+\vfill
+\question{2}{实现逻辑表达式 $\overline F=A+B(C+D)$。}
+\subq{1}{采用静态互补 CMOS 逻辑实现，确定各器件的尺寸与各输入的逻辑努力。\refinv}
+\subq{2}{采用动态电路实现，确定各器件的尺寸与各输入的逻辑努力。}
+\vfill

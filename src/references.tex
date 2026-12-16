@@ -1,0 +1,12 @@
+\ans{6}{第四、五、六、八套按带底部求值管的动态电路计算。第六、八套原解把两只数据管各取 2，却没有计入底部管的电阻，按三只等宽串联管改为各取 3，数据输入逻辑努力由 $2/3$ 改为 1。第五套保留底部管取 2、数据支路另分配剩余一半电阻的方案。}
+\ans{7}{第五套缓冲树按最小化最慢路径处理，补出输入电容比，并给出包含 NAND3 寄生差异时的另一组数值。第六套区分 Elmore 一阶矩与单极点半幅延时。第七套区分 NAND2 和反相器的寄生延时，有比逻辑另列低电平约束。}
+\topic{校核资料}
+以下书目和课程讲义用于核对模型、参数及其适用条件。点击标题可打开对应材料。\par\vspace{2mm}
+{\zihao{5}
+\ans{1}{J. M. Rabaey, A. Chandrakasan, B. Nikolić，\textit{Digital Integrated Circuits: A Design Perspective}，第 2 版，第 5 章，反相器链及图 5.32。低电平噪声容限另见 MIT 6.012，\href{https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-spring-2009/118cfea55bd035e209c3bbc649698326_MIT6_012S09_lec12.pdf}{Lecture 12}。}
+\ans{2}{University of Michigan，\href{https://eecs311.eecs.umich.edu/exam3/index_review.html}{MOSFET Review Sheet}，工作区和沟道长度调制。}
+\ans{3}{I. Sutherland、B. Sproull、D. Harris，\href{https://my.eng.utah.edu/~cs6710/handouts/Sutherland_Ch1.pdf}{Logical Effort，第 1 章}，门的寄生延时。另见\href{https://ziyang.eecs.umich.edu/eecs312/refs/logical-effort.pdf}{第 3 章}的路径等努力法。}
+\ans{4}{D. Harris，\href{https://pages.hmc.edu/harris/class/e158/04/lect9.pdf}{Dynamic Circuits}，带底部时钟管与无底部时钟管的动态逻辑。另见 MIT CSAIL，\href{https://groups.csail.mit.edu/cag/pub/scale/papers/ama-phd.pdf\#page=23}{表 3.1}。}
+\ans{5}{Cornell ECE 6745，\href{https://www.csl.cornell.edu/courses/ece6745/handouts/ece6745-T09-cmos-combinational-notes.pdf\#page=5}{Elmore Delay of Trees}。UCSB，\href{https://courses.ece.ucsb.edu/ECE125/125_W11Banerjee/Lectures/Lecture5.pdf\#page=18}{Impact of Interwire Capacitance}。}
+\ans{6}{D. Harris，\href{https://pages.hmc.edu/harris/cmosvlsi/4e/lect/lect11.pdf}{Sequential Circuits}，建立时间、保持时间及寄存器延时。}
+}

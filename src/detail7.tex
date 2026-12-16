@@ -1,0 +1,60 @@
+\detail{7}{四、设计题详解}
+\topic{1．最优级数及含与非门的四级路径}
+\stephead{（1）全反相器链}
+负载比 $H=10\,\mathrm{pF}/(10\unitff)=1000$。设相邻两级尺寸比为 $f$，固定级数时由均值不等式可知各级等比放大最优。因此 $f=1000^{1/N}$。题给 $\gamma=1$，
+\[
+ t_p=50N(1+1000^{1/N})\unitps,\qquad
+ \frac{1}{50\unitps}\frac{\mathrm dt_p}{\mathrm dN}=1+f-f\ln f .
+\]
+解 $f(\ln f-1)=1$ 得 $f_*=3.5911$，故连续最优级数为 $\ln1000/\ln3.5911=5.403$。取相邻整数重新计算。
+\[
+ \begin{array}{c|c|c}
+ N & 1000^{1/N} & t_p/\mathrm{ps}\\\hline
+ 5&3.9811&5\times50(1+3.9811)=1245.3\\
+ 6&3.1623&6\times50(1+3.1623)=1248.7
+ \end{array}
+\]
+故取 5 级，最小延时约 $1.245\unitns$，各级相对尺寸为 $1,3.981,15.849,63.096,251.189$。若另要求输出与输入同相，则须在偶数级中选择，此时取 6 级。
+\stephead{（2）第二级为 NAND，固定四级}
+题面没有说明 NAND 输入数。依随卷解答采用二输入 NAND，另一输入在测量时保持高电平。两只串联 NMOS 和两只并联 PMOS 均取 2，故每输入 $g_2=(2+2)/3=4/3$。其余三级 $g_i=1$，无分支，$B=1$。
+\[
+ G=\prod g_i=4/3,\quad F_{\rm path}=GBH=4000/3,\quad
+ f=F_{\rm path}^{1/4}=6.04275 .
+\]
+由 $f=g_iC_{i+1}/C_i$ 得 $C_{i+1}=fC_i/g_i$。各级尺寸按输入电容折算，第二级按单个输入端计。
+\begin{center}\renewcommand\arraystretch{1.27}
+\begin{tabular}{cllrl}\toprule
+级&门&输入电容表达式&电容（fF）&相对本门基准的倍数\\\midrule
+1&INV&$C_1$&10.00&$1$\\
+2&NAND2&$fC_1$&60.43&$6.043/(4/3)=4.532$\\
+3&INV&$3f^2C_1/4$&273.86&$27.386$\\
+4&INV&$3f^3C_1/4$&1654.88&$165.488$\\\bottomrule
+\end{tabular}\end{center}
+所以第二级各管宽长比约为 $2\times4.532=9.064$，第 3、4 级按表中倍数缩放 $(1,2)$。末级校验 $fC_4=10000\unitff=C_L$。\par
+\vspace{2mm}
+若按原解每级寄生均为 1，$t_p=(4f+4)\times50\unitps=1.409\unitns$。若按标准逻辑努力估计 $p_{\rm NAND2}=2$、$p_{\rm INV}=1$，则 $P=5$，$t_p=(4f+5)\times50\unitps=1.459\unitns$。寄生项改变延时，不改变上述最优尺寸。
+\partdetail{7}{四、设计题详解（续）}
+\topic{2．实现 $\overline F=AC(D+B)+E$}
+\stephead{（1）静态互补 CMOS}
+下拉有三条可能单独导通的路径，分别为 $E$、$ACD$、$ACB$。单管取 $w_E=1$，三管串联支路的每管取 3，满足 $1/3+1/3+1/3=1$。\par
+\vspace{2mm}
+上拉为 $E$ 串联 $[A\parallel C\parallel(D\text{ 串 }B)]$。取 $w_E=4$，其电阻为 $2/4=1/2$。余下三条并联支路各需提供 $1/2$ 的电阻，故 $A,C$ 取 4，$D,B$ 取 8。用同一输入的两管总宽除以参考反相器总宽，得到
+\[
+ g_A=g_C=(3+4)/3=7/3,\quad g_D=g_B=(3+8)/3=11/3,\quad
+ g_E=(1+4)/3=5/3.
+\]
+\stephead{（2）电阻负载有比逻辑}
+保留下拉，用上拉电阻 $R_L$ 代替 PMOS 网络。先按随卷图等下拉电阻近似，$A,B,C,D$ 取 3，$E$ 取 1。每个信号只驱动下拉管，故归一化输入电容为
+\[
+ g_A=g_B=g_C=g_D=3/3=1,\qquad g_E=1/3 .
+\]
+\renewcommand{\secondcaption}{（2）电阻负载有比逻辑}
+\pair{71mm}{a7}{（1）静态互补 CMOS}{b7}
+\renewcommand{\secondcaption}{（2）动态 CMOS}
+\stephead{检验低电平与延时约束}
+设导通时下拉等效电阻为 $R_n$。按分压关系，
+\[
+ V_{\rm OL}=V_{\rm DD}\frac{R_n}{R_L+R_n},\qquad
+ R_L\ge R_n\left(\frac{V_{\rm DD}}{V_{\rm OL,max}}-1\right).
+\]
+增大 $R_L$ 可降低低电平并减小静态电流，却会使上升时间常数 $R_LC_L$ 变大。题面未给允许的 $V_{\rm OL}$、器件电流模型及负载，不能唯一确定 $R_L$，也不能由这些管宽保证双向延时都匹配。上式的 $g$ 仅按下拉驱动归一化。

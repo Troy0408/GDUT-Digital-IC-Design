@@ -1,0 +1,100 @@
+% !TeX program = xelatex
+\documentclass[UTF8,zihao=-4,a4paper]{ctexart}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,footskip=12mm,headheight=16pt,headsep=4mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,tikz,fancyhdr,array,booktabs,tabularx}
+\usetikzlibrary{calc}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={数字集成电路设计历年试卷与习题详解},pdfsubject={广东工业大学历年试卷、模拟试卷及参考答案}}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\linespread{1.12}\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newcommand\runname{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\zihao{5}数字集成电路设计}\fancyhead[R]{\zihao{5}\runname}
+\fancyfoot[C]{\zihao{5}—\quad\thepage\quad—}
+\fancypagestyle{start}{\fancyhead{}\renewcommand\headrulewidth{0pt}}
+\newcommand{\anchorpage}[2]{\clearpage\thispagestyle{start}\phantomsection\label{#1}\pdfbookmark[1]{#2}{mark#1}}
+\newcommand{\paper}[6]{\anchorpage{q#1}{第#2套　#3　#4}
+\renewcommand\runname{第#2套\quad #3\quad #4}
+{\centering {\heiti\zihao{-2} 广东工业大学#5\par}\vspace{2mm}
+{\heiti\zihao{4}#3\quad #4\par}\vspace{3mm}}
+第#2套\hfill #6\hfill 满分 100 分\par\vspace{3mm}
+{\renewcommand\arraystretch{1.28}\zihao{5}
+\begin{tabularx}{\linewidth}{|*{6}{>{\centering\arraybackslash}X|}}\hline
+题号 & 一 & 二 & 三 & 四 & 总分\\\hline 得分&&&&&\\\hline\end{tabularx}}\par\vspace{2mm}}
+\newcommand{\sectionq}[2]{\par\addvspace{4mm}{\heiti\zihao{4}#1\hspace{.65em}{\zihao{-4}（#2）}\par}\nobreak\vspace{2mm}}
+\newcommand{\question}[2]{\par\hangindent=2em\makebox[2em][l]{\textbf{#1.}}#2\par}
+\newcommand{\fillq}[2]{\question{#1}{#2}\vspace{2.1mm}}
+\newcommand{\shortq}[2]{\question{#1}{#2}\vspace{7mm}\vfill}
+\newcommand{\term}[2]{\question{#1}{#2}\vspace{4mm}\vfill}
+\newcommand{\subq}[2]{\par\setlength\leftskip{1.7em}\hangindent=2.6em （#1）#2\par\setlength\leftskip{0pt}}
+\newcommand{\gap}[1][5]{\mbox{\underline{\hspace{#1em}}}}
+\newcommand{\pic}[2]{\par\vspace{2mm}{\centering\resizebox{#1}{!}{\input{fig/#2.tex}}\par}\vspace{2mm}}
+\newcommand{\drawlabel}[1]{{\centering\zihao{5}#1\par}}
+\newcommand{\qs}{\newpage\sectionq{三、问答题}{每题 8 分，共 40 分}}
+\newcommand{\design}{\newpage\sectionq{四、设计题}{每题 15 分，共 30 分}}
+\newcommand{\fills}{\sectionq{一、填空题}{每空 1 分，共 10 分}}
+\newcommand{\terms}{\sectionq{二、术语解释}{每题 4 分，共 20 分}}
+\newcommand{\volt}{$V_{\rm DS}$、$V_{\rm GS}$ 和 $V_{\rm T}$}
+\newcommand{\refinv}{使电路的 $t_{\rm pLH}$ 和 $t_{\rm pHL}$ 与参考反相器的相应延时近似相等。参考反相器的 NMOS、PMOS 宽长比 $W/L$ 分别为 1 和 2，逻辑努力为 1。}
+\newcommand{\topic}[1]{\par\addvspace{3mm}{\heiti\zihao{-4}#1\par}\nobreak\vspace{1mm}}
+\newcommand{\atitle}[3]{\anchorpage{a#1}{第#2套参考答案　#3}\renewcommand\runname{第#2套\quad 参考答案}
+{\centering\heiti\zihao{3}第#2套\quad 参考答案\par\vspace{1mm}\zihao{-4}#3\par}\vspace{2mm}}
+\newcommand{\ans}[2]{\question{#1}{#2}\vspace{.6mm}}
+\newcommand{\pair}[4]{\par\vspace{2mm}\noindent
+\begin{minipage}[c]{.49\linewidth}\centering\resizebox{!}{#1}{\input{fig/#2.tex}}\par#3\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}\centering\resizebox{!}{#1}{\input{fig/#4.tex}}\par\secondcaption\end{minipage}\par}
+\newcommand{\secondcaption}{（2）动态 CMOS}
+\newcommand{\detail}[2]{\clearpage\phantomsection\label{d#1}\pdfbookmark[2]{#2}{detail#1}{\heiti\zihao{4}#2\par}\vspace{3mm}}
+\newcommand{\partdetail}[2]{\clearpage\phantomsection\pdfbookmark[2]{#2}{extra#1}{\heiti\zihao{4}#2\par}\vspace{3mm}}
+\newcommand{\stephead}[1]{\par\addvspace{3mm}{\heiti #1\par}\nobreak\vspace{1mm}}
+\newcommand{\unitps}{\,\mathrm{ps}}
+\newcommand{\unitns}{\,\mathrm{ns}}
+\newcommand{\unitff}{\,\mathrm{fF}}
+\newcommand{\umA}{\,\mu\mathrm{A}}
+\newcommand{\delays}{\[
+ t_{\rm cq,max}+t_{\rm logic,max}+t_{\rm setup}\le T,\qquad
+ t_{\rm cq,min}+t_{\rm logic,min}\ge t_{\rm hold}.
+\]}
+\input{symbols}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\begin{document}
+\pagenumbering{Roman}
+\input{cover}
+\input{guide}
+\clearpage\thispagestyle{start}\pdfbookmark[0]{目录}{contents}
+{\centering\heiti\zihao{2}目\qquad 录\par}\vspace{13mm}
+\newcommand{\tocrow}[3]{\hyperref[q#1]{第#2套}&\hyperref[q#1]{#3}&\pageref{q#1}&\pageref{a#1}\\}
+{\renewcommand\arraystretch{1.95}
+\begin{tabularx}{\linewidth}{@{}lXrr@{}}
+\toprule
+\heiti 卷次&\heiti 试卷名称&\heiti 试题页&\heiti 答案页\\\midrule
+\tocrow{1}{一}{2022—2023 学年第一学期\quad A 卷}
+\tocrow{2}{二}{2022—2023 学年第一学期\quad B 卷}
+\tocrow{3}{三}{2022—2023 学年第二学期\quad 模拟试卷}
+\tocrow{4}{四}{2024 年研究生考试试题}
+\tocrow{5}{五}{2024—2025 学年第一学期\quad A 卷}
+\tocrow{6}{六}{2024—2025 学年第一学期\quad B 卷}
+\tocrow{7}{七}{2025—2026 学年第一学期\quad A 卷}
+\tocrow{8}{八}{2025—2026 学年第一学期\quad B 卷}
+\midrule
+附录&\hyperref[extra]{补充习题与重复题索引}&\pageref{extra}&\pageref{ax}\\
+&\hyperref[notes]{校订说明与勘误}&&\pageref{notes}\\
+\bottomrule
+\end{tabularx}}
+\vspace{12mm}
+\topic{使用说明}
+试题按卷头所载学年编排。各套试卷独立起页，卷末按相同题号列出参考答案。点击卷名可跳至题面，点击答案页码可查阅对应答案。\par
+\vspace{3mm}
+第三套为《数字集成电路原理与设计》模拟卷，原件未附答案。答案篇另附同类题索引及计算题补解。\par
+\clearpage\pagenumbering{arabic}\pdfbookmark[0]{试题篇}{questions}
+\input{paper1}\input{paper2}\input{paper3}\input{paper4}
+\input{paper5}\input{paper6}\input{paper7}\input{paper8}
+\input{extra}
+\clearpage\pdfbookmark[0]{参考答案}{answers}
+\zihao{-4}\linespread{1.07}\selectfont
+\input{answer1}\input{answer2}\input{answer3}\input{detail3}\input{answer4}
+\input{answer5}\input{answer6}\input{answer7}\input{answer8}
+\input{notes}\input{references}
+\end{document}

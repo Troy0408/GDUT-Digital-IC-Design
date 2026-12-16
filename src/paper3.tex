@@ -1,0 +1,46 @@
+\anchorpage{q3}{第三套　2022—2023 学年第二学期　模拟试卷}
+\renewcommand\runname{第三套\quad 2022—2023 学年第二学期\quad 模拟试卷}
+{\centering\heiti\zihao{-2}广东工业大学模拟考试试卷\par\vspace{2mm}
+\zihao{4}2022—2023 学年第二学期\quad A 卷\par\vspace{3mm}}
+第三套\hfill 数字集成电路原理与设计（IC20）\hfill 4 学分\hfill 开卷\hfill 满分 100 分\par\vspace{3mm}
+{\renewcommand\arraystretch{1.28}\zihao{5}
+\begin{tabularx}{\linewidth}{|*{7}{>{\centering\arraybackslash}X|}}\hline
+题号&一&二&三&四&五&总分\\\hline 得分&&&&&&\\\hline\end{tabularx}}\par
+\sectionq{一、名词解释}{每题 2 分，共 10 分}
+\term{1}{Latch-up}
+\term{2}{PDP}
+\term{3}{Velocity Saturation}
+\term{4}{Flip-Flop}
+\term{5}{TSPC Register}
+\sectionq{二、填空题}{每空 2 分，共 20 分}
+\fillq{1}{逻辑门的电压传输特性（VTC）描述了\gap[4]电压与\gap[4]电压的关系。}
+\fillq{2}{逻辑门对噪声的灵敏度由\gap[6]来度量。}
+\fillq{3}{对于给定的工艺和门的拓扑结构，功耗和延时的乘积一般是\gap。}
+\fillq{4}{数字集成电路工艺尺寸和电源电压按相同比例缩小的方式称为\gap 缩小。}
+\fillq{5}{在静态互补 CMOS 反相器中，若 PMOS 管的驱动强度减小，NMOS 管的驱动强度增加，则其开关阈值 $V_M$ 移向\gap。}
+\fillq{6}{静态互补 CMOS 反相器的输出由低变高和由高变低时，其负载电容几乎\gap。}
+\fillq{7}{静态互补 CMOS 反相器的尺寸相对于最小尺寸反相器放大 $S$ 倍，其本征延时放大\gap[3]倍。}
+\fillq{8}{实现 $N$ 输入的伪 NMOS 电路，需要\gap 个晶体管。}
+\fillq{9}{锁存器是\gap 敏感的存储元件。}
+\newpage
+\sectionq{三、判断题}{每题 2 分，共 10 分。正确打 $\surd$，错误打 $\times$}
+\fillq{1}{一条导线的延时是它的长度的二次函数。\hfill（\qquad）}
+\fillq{2}{一个快速门的设计可以通过增加晶体管的导通电阻实现。\hfill（\qquad）}
+\fillq{3}{反相器的延时不仅仅取决于外部负载电容与输入电容的比值。\hfill（\qquad）}
+\fillq{4}{寄存器可以是静态的，也可以是动态的。\hfill（\qquad）}
+\fillq{5}{伪 NMOS 门的额定输出高电压为 $V_{\rm DD}$，额定输出低电压不为 0。\hfill（\qquad）}
+\sectionq{四、简答与作图题}{每题 15 分，共 30 分}
+\shortq{1}{写出 MOS 管的五个工作区域，并写出 MOS 管速度饱和的条件及速度饱和时的电流与电压关系表达式。}
+\question{2}{若采用 P 型衬底、N 型阱的 CMOS 制造工艺，请画出图 4.1 所示电路对应的剖面图。}
+\pic{40mm}{body}\drawlabel{图 4.1}\vfill
+\newpage\sectionq{五、分析设计题}{每题 15 分，共 30 分}
+\question{1}{确定图 5.1 中反相器链的尺寸。}
+\pic{94mm}{buffer}\drawlabel{图 5.1}
+\subq{a}{用一个最小尺寸的门（$C_i=10\,\mathrm{fF}$）驱动大负载电容 $C_L=20\,\mathrm{pF}$，增加两级反相器作为缓冲器。设最小尺寸反相器的传播延时为 $70\,\mathrm{ps}$，各门输入电容与其尺寸成正比。为获得最小传播延时，应如何设计新增两级的尺寸？}
+\subq{b}{若允许增加任意级数，应添加几级？此时的传播延时为多少？}
+\subq{c}{比较（a）和（b）两种方法的优缺点。}
+\vfill
+\question{2}{画出图 5.2（a）中寄存器所需的两相不交叠时钟波形。图 5.2（b）给出一种产生该时钟的电路。设每个门有一个单位延时，推导输入时钟与两个输出时钟的时序关系。不交叠时间有多长？怎样增加这一时间？}
+\pic{115mm}{register}\drawlabel{图 5.2（a）}
+\pic{93mm}{clocks}\drawlabel{图 5.2（b）}
+\vfill

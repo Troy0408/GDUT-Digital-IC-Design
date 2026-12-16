@@ -1,0 +1,38 @@
+\paper{2}{二}{2022—2023 学年第一学期}{B 卷}{考试试卷}{数字集成电路设计\hfill 3 学分\hfill 开卷}
+\fills
+\fillq{1}{导线电容模型分为\gap 和\gap。}
+\fillq{2}{MOS 管电容主要有\gap、\gap 和\gap。}
+\fillq{3}{数字集成电路互连的主要寄生效应由寄生电阻、\gap 和\gap 引起。}
+\fillq{4}{预布线阵列中的 FPGA 按存储技术分为\gap[7]、\gap[5]和\gap[5]。}
+\sectionq{二、术语解释}{每题 3 分，共 12 分}
+\term{5}{PN 结耗尽区}
+\term{6}{导线趋肤效应}
+\term{7}{宏单元}
+\term{8}{逻辑努力}
+\newpage\sectionq{三、问答题}{每题 8 分，共 48 分}
+\shortq{9}{简述阈值电压对 MOS 管性能及功耗的影响。}
+\shortq{10}{简述施密特触发器的主要特性，并举例说明其用途，至少举 3 例。}
+\shortq{11}{对于大扇出电路，如何有效降低电路延时？至少提供 4 种方案。}
+\shortq{12}{从器件尺寸参数和电源电压两个角度，分析如何减小反相器的传播延时。}
+\shortq{13}{降低静态互补 CMOS 电路动态功耗的有效方法有哪些？至少列举 4 种。}
+\shortq{14}{动态与静态 CMOS 电路有何区别？动态 CMOS 电路有哪些优缺点？}
+\design
+\question{15}{下图给出了 NMOS 和 PMOS 管的漏、源、栅极。对表中每组偏置分别判断两管的工作区，并计算漏源电流 $I_D$。设两管 $W/L=1$，器件参数如下。}
+\[
+\begin{aligned}
+\mathrm{NMOS}\quad & V_{\rm TN}=0.43\,\mathrm{V}, & k_n&=115\,\mu\mathrm{A}/\mathrm{V}^2, & \lambda_n&=0.06\,\mathrm{V}^{-1},\\
+\mathrm{PMOS}\quad & V_{\rm TP}=-0.4\,\mathrm{V}, & k_p&=-30\,\mu\mathrm{A}/\mathrm{V}^2, & \lambda_p&=-0.1\,\mathrm{V}^{-1}.
+\end{aligned}
+\]
+\pic{48mm}{bias}
+{\centering\renewcommand\arraystretch{1.22}\begin{tabular}{c|cc|cc}
+\toprule &\multicolumn{2}{c|}{NMOS}&\multicolumn{2}{c}{PMOS}\\
+组别&$V_{\rm GS}$/V&$V_{\rm DS}$/V&$V_{\rm GS}$/V&$V_{\rm DS}$/V\\\midrule
+（1）&2.5&2.5&$-0.5$&$-1.25$\\
+（2）&3.3&2.2&$-2.5$&$-1.8$\\
+（3）&0.6&0.1&$-2.5$&$-0.7$\\\bottomrule
+\end{tabular}\par}
+\vspace{2mm}提示：判断 PMOS 管工作区时注意电压的符号。\par
+\vfill
+\question{16}{使用互补 CMOS 电路实现 $Y=\overline{(AB+D)(E+F)}$。确定电路中各器件的尺寸，使 $t_{\rm pLH}$ 和 $t_{\rm pHL}$ 与参考反相器的相应延时近似相等。该反相器的 NMOS、PMOS 宽长比 $W/L$ 分别为 2 和 4。}
+\vfill

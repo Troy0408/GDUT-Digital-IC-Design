@@ -1,0 +1,55 @@
+\detail{6}{四、设计题详解}
+\topic{1．CLK 到 CLK2 的 Elmore 延时}
+\pic{111mm}{rc}
+\stephead{按公共路径求和}
+从时钟输入走到 CLK2，沿途电阻为 $R_1,R_2,R_5$。对每个电容，沿输入到该电容的路径找出与目标路径重合的部分。只把这段公共电阻乘以相应电容。
+\begin{center}\renewcommand\arraystretch{1.4}
+\begin{tabular}{cllc}\toprule
+电容&输入至该节点的电阻&与 CLK2 共有的电阻&贡献\\\midrule
+$C_1$ & $R_1$ & $R_1$ & $RC$\\
+$C_2$ & $R_1,R_2$ & $R_1+R_2$ & $2RC$\\
+$C_3$ & $R_1,R_3$ & $R_1$ & $RC$\\
+$C_4$ & $R_1,R_2,R_4$ & $R_1+R_2$ & $2RC$\\
+$C_5$ & $R_1,R_2,R_5$ & $R_1+R_2+R_5$ & $3RC$\\\bottomrule
+\end{tabular}\end{center}
+\[
+\begin{aligned}
+\tau_E&=R_1C_1+(R_1+R_2)C_2+R_1C_3\\
+&\quad +(R_1+R_2)C_4+(R_1+R_2+R_5)C_5\\
+&=(1+2+1+2+3)RC=\boxed{9RC}.
+\end{aligned}
+\]
+\stephead{用下游电容复核}
+也可以沿目标路径逐段求和。$R_1$ 驱动全部五个电容，$R_2$ 驱动 $C_2,C_4,C_5$，$R_5$ 只驱动 $C_5$。因此
+\[
+ \tau_E=R_1(5C)+R_2(3C)+R_5C=9RC .
+\]
+$C_3$ 和 $C_4$ 虽然位于旁路，仍要通过公共电阻充电。$R_3$ 和 $R_4$ 不在目标路径上，故不直接出现在和式中。
+\stephead{区分时间常数与半幅延时}
+若将 RC 树等效为单极点系统，单位阶跃响应近似为 $1-\exp(-t/\tau_E)$。令其等于 $1/2$，得到 $t_{50}\approx(\ln2)\tau_E\approx6.238RC$。随卷解答取 $\ln2\approx0.69$，得到 $6.21RC$。题目若要求 Elmore 一阶矩，答 $9RC$；若要求近似半幅延时，另列上述换算。
+\partdetail{6}{四、设计题详解（续）}
+\topic{2．五输入静态门与两级动态实现}
+\stephead{（1）由下拉网络恢复逻辑表达式}
+$E$ 与两个并联支路串联，一路是 $AC$，另一路是 $BD$。故
+\[
+ F=\overline{E(AC+BD)}=\overline E+(\overline A+\overline C)(\overline B+\overline D).
+\]
+\begin{minipage}[c]{.62\linewidth}
+下拉中取 $w_E=2$，另四管各取 4。任一通路的电阻为 $1/2+1/4+1/4=1$。\par\vspace{2mm}
+上拉的 $E$ 单管分支取 2。另一支由 $(A\parallel C)$ 和 $(B\parallel D)$ 串联，每管取 4，最坏电阻为 $2/4+2/4=1$。\par\vspace{2mm}
+每个输入的逻辑努力为
+\[
+ g_A=g_B=g_C=g_D=\frac{4+4}{3}=\frac83,\quad
+ g_E=\frac{2+2}{3}=\frac43.
+\]
+\end{minipage}\hfill\begin{minipage}[c]{.36\linewidth}\centering\resizebox{!}{61mm}{\input{fig/a6.tex}}\end{minipage}
+\stephead{（2）级联与尺寸选择}
+第一级动态节点 $Z=\overline{AC+BD}$，用单位反相器得到 $X=\overline Z=AC+BD$，再令第二级 $F=\overline{XE}$。预充时 $Z=1$、$X=0$。求值时 $X$ 只能保持或上升，从而避免第二级因前级预充高电平而提前误放电。另需保证 $E$ 在求值期间不发生破坏单调性的下降沿。\par
+\vspace{2mm}
+两级的放电通路均包含两只数据管和一只底部时钟管。等宽时 $3/w=1$，三只管均取 3。各级预充管取 2，反相器取 $(w_n,w_p)=(1,2)$。因此第一级 $g_A=g_B=g_C=g_D=1$，第二级 $g_X=g_E=1$，级间反相器 $g=1$。若计算经 $A$ 的整条路径，逻辑努力为 $1\times1\times1=1$。
+\begin{center}
+\resizebox{!}{56mm}{\input{fig/b6.tex}}\qquad
+\raisebox{25mm}{\begin{tikzpicture}[baseline=0pt]\draw(-.55,0)node[left]{$Z$}--(0,0) (.96,0)--(1.45,0)node[right]{$X$};\inv{0}{0}{}\end{tikzpicture}}
+\qquad\resizebox{!}{56mm}{\input{fig/c6.tex}}\par
+第一级动态门\qquad\qquad 级间反相器\qquad\qquad 第二级动态门
+\end{center}
